@@ -234,10 +234,10 @@ Repository structure:
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 0 |
+| Easy | 1 |
 | Medium | 0 |
 | Hard | 0 |
-| **Total** | **0** |
+| **Total** | **1** |
 
 ### CodeChef
 
@@ -256,7 +256,7 @@ Repository structure:
 | 800-899 | 2 |
 | **Total** | **2** |
 
-### 🏆 Overall Solved: 2
+### 🏆 Overall Solved: 3
 
 <!-- STATS:END -->
 

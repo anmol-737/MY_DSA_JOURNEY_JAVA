@@ -35,7 +35,7 @@ jobs:
           leetcode_counts = {}
 
           for category in leetcode_categories:
-              folder = Path("leetoce") / category
+              folder = Path("leetcode") / category
               leetcode_counts[category] = (
                   len(list(folder.rglob("*.java"))) if folder.exists() else 0
               )

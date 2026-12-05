@@ -16,174 +16,151 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
 
       - name: Update README statistics
         run: |
-          python3 <<'PY'
+          python - <<'PY'
           from pathlib import Path
+          import re
 
-          readme = Path("README.md")
-          text = readme.read_text(encoding="utf-8")
+          # Count LeetCode solutions
+          leetcode_categories = ["EASY", "MEDIUM", "HARD"]
+          leetcode_counts = {}
 
-          def count_java(folder):
-              path = Path(folder)
-
-              if not path.exists():
-                  return 0
-
-              return sum(
-                  1
-                  for f in path.rglob("*.java")
-                  if f.is_file()
+          for category in leetcode_categories:
+              folder = Path("LEETCODE") / category
+              leetcode_counts[category] = (
+                  len(list(folder.rglob("*.java"))) if folder.exists() else 0
               )
 
-          # -------------------------
-          # LeetCode
-          # -------------------------
+          leetcode_total = sum(leetcode_counts.values())
 
-          lc_easy = count_java("LEETCODE/EASY")
-          lc_medium = count_java("LEETCODE/MEDIUM")
-          lc_hard = count_java("LEETCODE/HARD")
+          # Count CodeChef solutions
+          codechef_categories = ["BEGINNER", "EASY", "MEDIUM", "HARD"]
+          codechef_counts = {}
 
-          lc_total = lc_easy + lc_medium + lc_hard
+          for category in codechef_categories:
+              folder = Path("CODECHEF") / category
+              codechef_counts[category] = (
+                  len(list(folder.rglob("*.java"))) if folder.exists() else 0
+              )
 
-          # -------------------------
-          # CodeChef
-          # -------------------------
+          codechef_total = sum(codechef_counts.values())
 
-          cc_beginner = count_java("CODECHEF/BEGINNER")
-          cc_easy = count_java("CODECHEF/EASY")
-          cc_medium = count_java("CODECHEF/MEDIUM")
-          cc_hard = count_java("CODECHEF/HARD")
-
-          cc_total = (
-              cc_beginner
-              + cc_easy
-              + cc_medium
-              + cc_hard
-          )
-
-          # -------------------------
-          # Codeforces
-          # -------------------------
-
-          cf_bands = [
-              800, 900, 1000, 1100, 1200,
-              1300, 1400, 1500, 1600, 1700,
-              1800, 1900, 2000, 2100, 2200,
-              2300, 2400, 2500, 2600, 2700,
-              2800, 2900, 3000, 3100, 3200,
-              3300, 3400, 3500, 3600, 3700
-          ]
-
+          # Count Codeforces solutions
+          # IMPORTANT: codeforces is outside src
+          codeforces_dir = Path("codeforces")
           cf_counts = {}
 
-          for rating in cf_bands:
-              cf_counts[rating] = count_java(
-                  f"CODEFORCES/{rating}"
-              )
+          if codeforces_dir.exists():
+              for folder in codeforces_dir.iterdir():
+                  if not folder.is_dir():
+                      continue
 
-          # 3800/ represents 3800+
-          cf_counts[3800] = count_java(
-              "CODEFORCES/3800"
+                  match = re.fullmatch(r"(\d+)-(\d+)", folder.name)
+
+                  if match:
+                      rating = int(match.group(1))
+                      cf_counts[folder.name] = len(
+                          list(folder.rglob("*.java"))
+                      )
+
+                  elif re.fullmatch(r"\d+\+", folder.name):
+                      cf_counts[folder.name] = len(
+                          list(folder.rglob("*.java"))
+                      )
+
+          cf_counts = dict(
+              sorted(
+                  cf_counts.items(),
+                  key=lambda item: int(item[0].split("-")[0].replace("+", ""))
+              )
           )
 
           cf_total = sum(cf_counts.values())
 
-          # -------------------------
+          # Overall total
+          overall_total = leetcode_total + codechef_total + cf_total
+
           # Generate statistics
-          # -------------------------
+          stats = []
 
-          stats = f"""# Automatic Progress Statistics
+          stats.append("## 📊 Progress Statistics\n")
 
-          ## LeetCode
+          stats.append("### LeetCode\n")
+          stats.append("| Difficulty | Solved |")
+          stats.append("|---|---:|")
 
-          | Difficulty | Problems Solved |
-          |------------|----------------:|
-          | Easy | {lc_easy} |
-          | Medium | {lc_medium} |
-          | Hard | {lc_hard} |
-          | **Total** | **{lc_total}** |
+          for category, count in leetcode_counts.items():
+              stats.append(f"| {category} | {count} |")
 
-          ## CodeChef
+          stats.append(f"| **Total** | **{leetcode_total}** |")
+          stats.append("")
 
-          | Difficulty | Problems Solved |
-          |------------|----------------:|
-          | Beginner | {cc_beginner} |
-          | Easy | {cc_easy} |
-          | Medium | {cc_medium} |
-          | Hard | {cc_hard} |
-          | **Total** | **{cc_total}** |
+          stats.append("### CodeChef\n")
+          stats.append("| Difficulty | Solved |")
+          stats.append("|---|---:|")
 
-          ## Codeforces
+          for category, count in codechef_counts.items():
+              stats.append(f"| {category} | {count} |")
 
-          | Rating Range | Problems Solved |
-          |--------------|----------------:|
-          | 800–899 | {cf_counts[800]} |
-          | 900–999 | {cf_counts[900]} |
-          | 1000–1099 | {cf_counts[1000]} |
-          | 1100–1199 | {cf_counts[1100]} |
-          | 1200–1299 | {cf_counts[1200]} |
-          | 1300–1399 | {cf_counts[1300]} |
-          | 1400–1499 | {cf_counts[1400]} |
-          | 1500–1599 | {cf_counts[1500]} |
-          | 1600–1699 | {cf_counts[1600]} |
-          | 1700–1799 | {cf_counts[1700]} |
-          | 1800–1899 | {cf_counts[1800]} |
-          | 1900–1999 | {cf_counts[1900]} |
-          | 2000–2099 | {cf_counts[2000]} |
-          | 2100–2199 | {cf_counts[2100]} |
-          | 2200–2299 | {cf_counts[2200]} |
-          | 2300–2399 | {cf_counts[2300]} |
-          | 2400–2499 | {cf_counts[2400]} |
-          | 2500–2599 | {cf_counts[2500]} |
-          | 2600–2699 | {cf_counts[2600]} |
-          | 2700–2799 | {cf_counts[2700]} |
-          | 2800–2899 | {cf_counts[2800]} |
-          | 2900–2999 | {cf_counts[2900]} |
-          | 3000–3099 | {cf_counts[3000]} |
-          | 3100–3199 | {cf_counts[3100]} |
-          | 3200–3299 | {cf_counts[3200]} |
-          | 3300–3399 | {cf_counts[3300]} |
-          | 3400–3499 | {cf_counts[3400]} |
-          | 3500–3599 | {cf_counts[3500]} |
-          | 3600–3699 | {cf_counts[3600]} |
-          | 3700–3799 | {cf_counts[3700]} |
-          | 3800+ | {cf_counts[3800]} |
-          | **Total** | **{cf_total}** |
+          stats.append(f"| **Total** | **{codechef_total}** |")
+          stats.append("")
 
-          ## Overall
+          stats.append("### Codeforces\n")
+          stats.append("| Rating Range | Solved |")
+          stats.append("|---|---:|")
 
-          **Total Problems Solved: {lc_total + cc_total + cf_total}**
-          """
+          for category, count in cf_counts.items():
+              stats.append(f"| {category} | {count} |")
+
+          stats.append(f"| **Total** | **{cf_total}** |")
+          stats.append("")
+
+          stats.append(f"### 🏆 Overall Solved: {overall_total}\n")
+
+          new_stats = "\n".join(stats)
+
+          # Update README between markers
+          readme_path = Path("README.md")
+          readme = readme_path.read_text(encoding="utf-8")
 
           start_marker = "<!-- STATS:START -->"
           end_marker = "<!-- STATS:END -->"
 
-          start = text.find(start_marker)
-          end = text.find(end_marker)
+          if start_marker not in readme or end_marker not in readme:
+              raise ValueError("README statistics markers are missing.")
 
-          if start == -1 or end == -1:
-              raise SystemExit(
-                  "ERROR: STATS markers were not found in README.md"
-              )
+          pattern = re.escape(start_marker) + r".*?" + re.escape(end_marker)
 
-          stats_start = start + len(start_marker)
-
-          new_text = (
-              text[:stats_start]
-              + "\n\n"
-              + stats
-              + "\n"
-              + text[end:]
+          replacement = (
+              start_marker + "\n\n" +
+              new_stats + "\n" +
+              end_marker
           )
 
-          readme.write_text(
-              new_text,
-              encoding="utf-8"
+          updated_readme = re.sub(
+              pattern,
+              lambda _: replacement,
+              readme,
+              count=1,
+              flags=re.DOTALL
           )
+
+          readme_path.write_text(updated_readme, encoding="utf-8")
 
           print("README statistics updated successfully.")
+          print(f"LeetCode: {leetcode_total}")
+          print(f"CodeChef: {codechef_total}")
+          print(f"Codeforces: {cf_total}")
+          print(f"Overall: {overall_total}")
           PY
 
       - name: Commit and push updated statistics
@@ -191,12 +168,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add README.md
-
-          if git diff --cached --quiet; then
-            echo "No statistics changes detected."
+          if git diff --quiet README.md; then
+            echo "No statistics changes to commit."
             exit 0
           fi
 
+          git add README.md
           git commit -m "Update progress statistics [skip ci]"
           git push origin HEAD:master

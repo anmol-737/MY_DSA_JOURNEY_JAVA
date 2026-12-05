@@ -31,11 +31,11 @@ jobs:
           import re
 
           # Count LeetCode solutions
-          leetcode_categories = ["EASY", "MEDIUM", "HARD"]
+          leetcode_categories = ["Easy", "Medium", "Hard"]
           leetcode_counts = {}
 
           for category in leetcode_categories:
-              folder = Path("LEETCODE") / category
+              folder = Path("leetoce") / category
               leetcode_counts[category] = (
                   len(list(folder.rglob("*.java"))) if folder.exists() else 0
               )
@@ -43,11 +43,11 @@ jobs:
           leetcode_total = sum(leetcode_counts.values())
 
           # Count CodeChef solutions
-          codechef_categories = ["BEGINNER", "EASY", "MEDIUM", "HARD"]
+          codechef_categories = ["Beginner", "Easy", "Medium", "Hard"]
           codechef_counts = {}
 
           for category in codechef_categories:
-              folder = Path("CODECHEF") / category
+              folder = Path("codechef") / category
               codechef_counts[category] = (
                   len(list(folder.rglob("*.java"))) if folder.exists() else 0
               )

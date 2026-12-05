@@ -228,67 +228,35 @@ Repository structure:
 
 <!-- STATS:START -->
 
-# Automatic Progress Statistics
+## 📊 Progress Statistics
 
-## LeetCode
+### LeetCode
 
-| Difficulty | Problems Solved |
-|------------|----------------:|
-| Easy | 0 |
-| Medium | 0 |
-| Hard | 0 |
+| Difficulty | Solved |
+|---|---:|
+| EASY | 0 |
+| MEDIUM | 0 |
+| HARD | 0 |
 | **Total** | **0** |
 
-## CodeChef
+### CodeChef
 
-| Difficulty | Problems Solved |
-|------------|----------------:|
-| Beginner | 0 |
-| Easy | 0 |
-| Medium | 0 |
-| Hard | 0 |
+| Difficulty | Solved |
+|---|---:|
+| BEGINNER | 0 |
+| EASY | 0 |
+| MEDIUM | 0 |
+| HARD | 0 |
 | **Total** | **0** |
 
-## Codeforces
+### Codeforces
 
-| Rating Range | Problems Solved |
-|--------------|----------------:|
-| 800–899 | 0 |
-| 900–999 | 0 |
-| 1000–1099 | 0 |
-| 1100–1199 | 0 |
-| 1200–1299 | 0 |
-| 1300–1399 | 0 |
-| 1400–1499 | 0 |
-| 1500–1599 | 0 |
-| 1600–1699 | 0 |
-| 1700–1799 | 0 |
-| 1800–1899 | 0 |
-| 1900–1999 | 0 |
-| 2000–2099 | 0 |
-| 2100–2199 | 0 |
-| 2200–2299 | 0 |
-| 2300–2399 | 0 |
-| 2400–2499 | 0 |
-| 2500–2599 | 0 |
-| 2600–2699 | 0 |
-| 2700–2799 | 0 |
-| 2800–2899 | 0 |
-| 2900–2999 | 0 |
-| 3000–3099 | 0 |
-| 3100–3199 | 0 |
-| 3200–3299 | 0 |
-| 3300–3399 | 0 |
-| 3400–3499 | 0 |
-| 3500–3599 | 0 |
-| 3600–3699 | 0 |
-| 3700–3799 | 0 |
-| 3800+ | 0 |
-| **Total** | **0** |
+| Rating Range | Solved |
+|---|---:|
+| 800-899 | 2 |
+| **Total** | **2** |
 
-## Overall
-
-**Total Problems Solved: 0**
+### 🏆 Overall Solved: 2
 
 <!-- STATS:END -->
 

@@ -234,19 +234,19 @@ Repository structure:
 
 | Difficulty | Solved |
 |---|---:|
-| EASY | 0 |
-| MEDIUM | 0 |
-| HARD | 0 |
+| Easy | 0 |
+| Medium | 0 |
+| Hard | 0 |
 | **Total** | **0** |
 
 ### CodeChef
 
 | Difficulty | Solved |
 |---|---:|
-| BEGINNER | 0 |
-| EASY | 0 |
-| MEDIUM | 0 |
-| HARD | 0 |
+| Beginner | 0 |
+| Easy | 0 |
+| Medium | 0 |
+| Hard | 0 |
 | **Total** | **0** |
 
 ### Codeforces

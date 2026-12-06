@@ -7,4 +7,12 @@
 // URL: https://codeforces.com/contest/50/submission/50
 // Solved on: 2026-12-06T14:06:30.065Z
 
-// source not captured automatically - open the submission page and copy it manually
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int M = sc.nextInt();
+        int N = sc.nextInt();
+        System.out.println(((M*N)/2));
+    }
+}

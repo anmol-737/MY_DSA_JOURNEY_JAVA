@@ -199,10 +199,10 @@ Repository structure:
 
 | Rating Range | Solved |
 |---|---:|
-| 800-899 | 6 |
-| **Total** | **6** |
+| 800-899 | 7 |
+| **Total** | **7** |
 
-### 🏆 Overall Solved: 11
+### 🏆 Overall Solved: 12
 
 <!-- STATS:END -->
 

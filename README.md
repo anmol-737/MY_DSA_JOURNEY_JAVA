@@ -200,9 +200,10 @@ Repository structure:
 | Rating Range | Solved |
 |---|---:|
 | 800-899 | 8 |
-| **Total** | **8** |
+| 1000-1099 | 1 |
+| **Total** | **9** |
 
-### 🏆 Overall Solved: 14
+### 🏆 Overall Solved: 15
 
 <!-- STATS:END -->
 

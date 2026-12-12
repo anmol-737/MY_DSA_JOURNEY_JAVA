@@ -7,4 +7,24 @@
 // URL: https://codeforces.com/contest/2225/submission/401923205
 // Solved on: 2026-12-12T20:42:43.231Z
 
-// source not captured automatically - open the submission page and copy it manually
+import java.util.*;
+public class Main 
+{
+    public static void main(String[] args)
+  {
+      
+      Scanner sc = new Scanner(System.in);
+      int t = sc.nextInt();
+      int i = 1;
+        
+      int sum = 0;
+      boolean chk = false;
+      for( i = 1 ; i<=t ; i++)
+        {
+          long x = sc.nextLong();
+          long y = sc.nextLong();
+          String s = (y/x>2)?"YES":"NO";
+          System.out.println(s);
+        }
+    }
+}

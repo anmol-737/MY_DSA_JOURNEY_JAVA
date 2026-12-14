@@ -180,10 +180,10 @@ Repository structure:
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 8 |
+| Easy | 9 |
 | Medium | 0 |
 | Hard | 0 |
-| **Total** | **8** |
+| **Total** | **9** |
 
 ### CodeChef
 
@@ -203,7 +203,7 @@ Repository structure:
 | 1000-1099 | 1 |
 | **Total** | **11** |
 
-### 🏆 Overall Solved: 19
+### 🏆 Overall Solved: 20
 
 <!-- STATS:END -->
 

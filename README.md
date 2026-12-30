@@ -4,7 +4,7 @@
 
 This repository contains my Java learning, DSA implementations, and solutions to problems solved on **LeetCode, CodeChef, and Codeforces**.
 
-I am building this repository continuously as I learn, practice, and improve.
+I am building  this repository continuously as I learn, practice, and improve.
 
 ---
 
